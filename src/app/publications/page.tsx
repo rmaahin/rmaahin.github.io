@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, ImageIcon } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { assetPath } from "@/lib/utils";
 
 function DescriptionBullets({ text }: { text: string }) {
   const bullets = text.split(/\n\s*-\s*/).filter(Boolean).map((s) => s.replace(/^-\s*/, "").trim());
@@ -117,7 +118,7 @@ export default function PublicationsPage() {
                 <div className="relative aspect-video sm:aspect-square sm:min-h-[200px] bg-zinc-200 dark:bg-zinc-800 shrink-0">
                   {(pub as { image?: string }).image ? (
                     <Image
-                      src={(pub as { image?: string }).image!}
+                      src={assetPath((pub as { image?: string }).image!)}
                       alt={pub.title}
                       fill
                       className="object-cover"

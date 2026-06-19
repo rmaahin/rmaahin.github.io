@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Reveal } from "@/components/reveal";
+import { assetPath } from "@/lib/utils";
 import { GitHubIcon } from "@/components/icons/github";
 import { Link2, ExternalLink } from "lucide-react";
 
@@ -77,7 +78,7 @@ function CompanyLogo({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative w-14 h-14 rounded-xl bg-zinc-200 dark:bg-zinc-600 border border-border overflow-hidden shrink-0 flex items-center justify-center">
       <Image
-        src={src}
+        src={assetPath(src)}
         alt={alt}
         width={56}
         height={56}

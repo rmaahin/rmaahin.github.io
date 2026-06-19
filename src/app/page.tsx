@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Brain, Bot, ScanEye, Layers } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { TechStackMarquee } from "@/components/tech-stack-marquee";
+import { assetPath } from "@/lib/utils";
 
 export default function HomePage() {
   return (
@@ -71,7 +72,7 @@ export default function HomePage() {
         <Reveal delay={0.2}>
           <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 shrink-0 rounded-2xl overflow-hidden border border-border bg-zinc-100 dark:bg-zinc-800/50">
             <Image
-              src="/headshot-Maahin.png"
+              src={assetPath("/headshot-Maahin.png")}
               alt="Maahin Rathinagiriswaran"
               fill
               className="object-cover"

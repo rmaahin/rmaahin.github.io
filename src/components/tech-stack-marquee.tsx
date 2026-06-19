@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
+import { assetPath } from "@/lib/utils";
 
 const LOGO_COLOR = "14b8a6";
 const LOGO_SIZE = 96;
@@ -36,7 +37,11 @@ const TECH_STACK: TechItemConfig[] = [
 
 function TechItem({ name, slug, src }: TechItemConfig) {
   const imageSrc =
-    src ?? (slug ? `https://cdn.simpleicons.org/${slug}/${LOGO_COLOR}` : "");
+    src != null
+      ? assetPath(src)
+      : slug
+        ? `https://cdn.simpleicons.org/${slug}/${LOGO_COLOR}`
+        : "";
 
   return (
     <div className="flex flex-col items-center gap-3 sm:gap-4 shrink-0 px-4 sm:px-6 lg:px-10">

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/github";
 import { Reveal } from "@/components/reveal";
+import { assetPath } from "@/lib/utils";
 
 function DescriptionBullets({ text }: { text: string }) {
   const bullets = text.split(/\n\s*-\s*/).filter(Boolean).map((s) => s.replace(/^-\s*/, "").trim());
@@ -33,7 +34,7 @@ function ProjectMedia({
   project: { image?: string; title: string };
 }) {
   const [error, setError] = useState(false);
-  const mediaPath = project.image?.startsWith("/") ? project.image : null;
+  const mediaPath = project.image?.startsWith("/") ? assetPath(project.image) : null;
   const isVideo = mediaPath?.match(/\.(mp4|webm|ogg)$/i);
 
   if (!mediaPath || error) {
