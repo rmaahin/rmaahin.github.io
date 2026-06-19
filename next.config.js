@@ -1,5 +1,6 @@
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGithubPages ? process.env.BASE_PATH || "/my-portfolio" : "";
+// Use ?? so an explicit empty BASE_PATH works for username.github.io root sites.
+const basePath = isGithubPages ? (process.env.BASE_PATH ?? "/my-portfolio") : "";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
